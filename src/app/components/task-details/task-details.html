@@ -28,7 +28,12 @@
             <div class="actions">
                 <button routerLink="/" class="back-btn">Back to List</button>
                 <button class="delete-btn" (click)="deleteTask()">Delete</button>
-                <button class="complete-btn" (click)="completeTask()">Complete</button>
+                @if (currentTask.completed == true) {
+                    <button class="completed-btn">Completed</button>
+                }
+                @else {
+                    <button class="complete-btn" (click)="completeTask()">Complete</button>
+                }
             </div>
         </div>
     } 
@@ -39,4 +44,6 @@
             <button routerLink="/">Go Back</button>
         </div>
     }
+
+    
 </div>
